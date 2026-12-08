@@ -108,6 +108,6 @@ Untuk alur per anggota: jalankan notebook Anggota 1 dan 2, lalu upload `Hasil_An
 
 | Peran | Nama | NIM |
 |---|---|---|
-| Anggota 1 — Assignment Problem | Nadia Nafista | (isi) |
-| Anggota 2 — ILP Kondisi Normal | Dayinta Agustina | (isi) |
-| Anggota 3 — ILP Kondisi Gangguan & Integrasi | Alisha Deana | (isi) |
+| Anggota 1 — Assignment Problem | Nadia Nafista | 23031554095 |
+| Anggota 2 — ILP Kondisi Normal | Dayinta Agustina | 23031554042 |
+| Anggota 3 — ILP Kondisi Gangguan & Integrasi | Alisha Deana | 23031554244 |
