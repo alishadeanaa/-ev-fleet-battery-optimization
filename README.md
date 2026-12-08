@@ -85,24 +85,6 @@ Semua file ada di `results/grafik_UAS_Kelompok3/`.
 | 11 | `11_jumlah_mode_charging.png` | Jumlah mode charging |
 | 12 | `12_jadwal_charging.png` | Jadwal charging per siklus |
 
-## Cara Menjalankan
-
-Notebook dirancang untuk Google Colab, tetapi juga bisa dijalankan lokal.
-
-1. Install dependensi:
-   ```bash
-   pip install numpy pandas scipy matplotlib seaborn openpyxl
-   ```
-   `scipy.optimize.milp` membutuhkan SciPy ≥ 1.9.
-2. Buka `notebooks/UAS_Teknik_Optimasi_Kelompok_3_Final.ipynb` lalu jalankan semua sel.
-   - **Colab:** upload `data/Dataset_Optimasi_EV.xlsx` saat diminta.
-   - **Lokal:** notebook membaca dataset dari folder kerjanya, jadi salin dulu dataset ke folder notebook:
-     ```bash
-     cp data/Dataset_Optimasi_EV.xlsx notebooks/
-     ```
-3. Hasil Excel, grafik, dan ZIP tersimpan di folder kerja notebook. Pindahkan ke `results/` bila ingin memperbarui hasil di repo (ZIP tidak ikut di-commit).
-
-Untuk alur per anggota: jalankan notebook Anggota 1 dan 2, lalu upload `Hasil_Anggota_1.zip` dan `Hasil_Anggota_2.zip` ke notebook Anggota 3 (bagian N) untuk menggabungkan hasil.
 
 ## Anggota
 
