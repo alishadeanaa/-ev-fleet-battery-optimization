@@ -1,4 +1,4 @@
-# UAS Teknik Optimasi — Kelompok 3
+# UAS Teknik Optimasi Kelompok 3
 
 **Penjadwalan Armada dan Baterai Kendaraan Listrik (EV)**
 
@@ -25,9 +25,9 @@ Dosen: Dr. Belgis Ainatul Iza, S.Si., M.Mat.
 │   ├── UAS_Teknik_Optimasi_Kelompok_3_Final.ipynb   # notebook final, semua tahap
 │   ├── UAS_Optimasi_Kelompok_3_Gabungan.ipynb       # gabungan + penanggung jawab tiap bagian
 │   └── anggota/
-│       ├── UAS_Optimasi_Kelompok_3_Anggota_1_Assignment.ipynb   # Tahap 1A, Hungarian, 1B, Grafik 1–5
-│       ├── UAS_Optimasi_Kelompok_3_Anggota_2_ILP_Normal.ipynb   # Data_1, Tahap 2A, Grafik 6–7
-│       └── UAS_Optimasi_Kelompok_3_Anggota_3_ILP_Gangguan.ipynb # Tahap 2B, Grafik 8–12, integrasi
+│       ├── UAS_Optimasi_Kelompok_3_Anggota_1_Assignment.ipynb   # Tahap 1A, Hungarian, 1B, Grafik 1-5
+│       ├── UAS_Optimasi_Kelompok_3_Anggota_2_ILP_Normal.ipynb   # Data_1, Tahap 2A, Grafik 6-7
+│       └── UAS_Optimasi_Kelompok_3_Anggota_3_ILP_Gangguan.ipynb # Tahap 2B, Grafik 8-12, integrasi
 └── results/
     ├── Hasil_Optimasi_Kelompok_3.xlsx           # hasil akhir dari notebook final
     ├── Hasil_Optimasi_Kelompok_3_Gabungan.xlsx  # hasil integrasi notebook Anggota 3
@@ -35,14 +35,28 @@ Dosen: Dr. Belgis Ainatul Iza, S.Si., M.Mat.
     └── grafik_UAS_Kelompok3/                    # 12 grafik PNG, 300 DPI
 ```
 
+## Cara Menjalankan
+
+Library yang dipakai: `numpy`, `pandas`, `scipy` (versi 1.9 ke atas untuk `milp`), `matplotlib`, `seaborn`, dan `openpyxl`.
+
+Notebook anggota dijalankan berurutan dari folder `notebooks/anggota/`:
+
+1. `UAS_Optimasi_Kelompok_3_Anggota_1_Assignment.ipynb`
+2. `UAS_Optimasi_Kelompok_3_Anggota_2_ILP_Normal.ipynb`
+3. `UAS_Optimasi_Kelompok_3_Anggota_3_ILP_Gangguan.ipynb`
+
+Urutannya penting karena Anggota 3 membaca `Hasil_Anggota_2.xlsx` sebagai pembanding Tahap 2A, lalu menggabungkan ketiga file hasil anggota ke `Hasil_Optimasi_Kelompok_3_Gabungan.xlsx`. Path di notebook ditulis relatif terhadap folder proyek (`../../data`, `../../results`), jadi struktur folder di atas jangan diubah.
+
+Semua biaya di notebook anggota ditulis dalam Rupiah (angka di dataset dalam ribu rupiah, lalu dikali 1000).
+
 ## Model
 
-### Tahap 1 — Assignment Problem
+### Tahap 1: Assignment Problem
 
 - **1A (normal):** 4 baterai ke 4 rute, minimasi $Z_1=\sum_i\sum_j c_{ij}x_{ij}$ dengan setiap baterai tepat satu rute dan setiap rute tepat satu baterai. Hasil diverifikasi manual dengan Metode Hungarian.
-- **1B (gangguan, Skenario 3):** Baterai_2 masuk perawatan darurat. Ditambahkan baris **Dummy** dengan penalti rute tidak terlayani $M=500$ ribu Rp.
+- **1B (gangguan, Skenario 3):** Baterai_2 masuk perawatan darurat. Ditambahkan baris **Dummy** dengan penalti rute tidak terlayani Rp500.000.
 
-### Tahap 2 — Integer Linear Programming ($T=160$ siklus)
+### Tahap 2: Integer Linear Programming ($T=160$ siklus)
 
 Variabel: $y_t$ (ganti baterai), $z_t$ (Fast Charging), $C_t$ (kapasitas efektif, $C_0=100$).
 
@@ -59,15 +73,15 @@ $$\min Z_2=\sum_{t=1}^{T}\left(c^{norm}_t(1-z_t)+c^{fast}_t z_t+c^{rep}_t y_t\ri
 ## Ringkasan Hasil
 
 | Tahap | Hasil utama | Biaya optimal |
-|---|---|---|
-| 1A | 4 rute terlayani, ada 4 solusi optimal alternatif | 750 ribu Rp |
-| 1B | Rute_D tidak terlayani (ditugaskan ke Dummy) | 975 ribu Rp (+30%) |
-| 2A | Ganti baterai di siklus 75; 64 Fast / 96 Normal; kapasitas minimum 70,04% | 8.204,81 ribu Rp |
-| 2B | Ganti di siklus 75; 64 Fast tanpa pasangan berturut-turut | 8.232,60 ribu Rp (+0,34%) |
+|---|---|---:|
+| 1A | 4 rute terlayani, ada 4 solusi optimal alternatif | Rp750.000 |
+| 1B | Rute_D tidak terlayani (ditugaskan ke Dummy) | Rp975.000 (+30%) |
+| 2A | Ganti baterai di siklus 75; 64 Fast / 96 Normal; kapasitas minimum 70,04% | Rp8.204.810 |
+| 2B | Ganti di siklus 75; 64 Fast tanpa pasangan berturut-turut | Rp8.232.600 (+0,34%) |
 
 Solver HiGHS membuktikan optimalitas pada Tahap 2A dan 2B. Semua kendala lolos pemeriksaan validasi (sheet `Validasi`).
 
-Pada 2B biaya hanya naik 27,79 ribu Rp. Siklus 75 sudah kelipatan 15, jadi jadwal bengkel tidak menggeser penggantian. Kenaikan biaya datang dari larangan Fast Charging berturut-turut: 2A memakai 61 pasangan Fast berturut-turut, dan pada 2B mode charging di 66 siklus berbeda dari 2A.
+Pada 2B biaya hanya naik Rp27.790. Siklus 75 sudah kelipatan 15, jadi jadwal bengkel tidak menggeser penggantian. Kenaikan biaya datang dari larangan Fast Charging berturut-turut: 2A memakai 61 pasangan Fast berturut-turut, dan pada 2B mode charging di 66 siklus berbeda dari 2A.
 
 ## Grafik
 
@@ -75,11 +89,11 @@ Semua file ada di `results/grafik_UAS_Kelompok3/`.
 
 | No | File | Isi |
 |---|---|---|
-| 1–2 | `01_heatmap_biaya_normal.png`, `02_heatmap_biaya_gangguan.png` | Heatmap matriks biaya |
-| 3–4 | `03_pasangan_normal.png`, `04_pasangan_gangguan.png` | Pasangan baterai–rute optimal |
+| 1-2 | `01_heatmap_biaya_normal.png`, `02_heatmap_biaya_gangguan.png` | Heatmap matriks biaya |
+| 3-4 | `03_pasangan_normal.png`, `04_pasangan_gangguan.png` | Pasangan baterai-rute optimal |
 | 5 | `05_perbandingan_biaya_tahap1.png` | Perbandingan biaya 1A vs 1B |
 | 6 | `06_kapasitas_sebelum_optimasi.png` | Kapasitas tanpa intervensi |
-| 7–8 | `07_kapasitas_optimal_2A.png`, `08_kapasitas_optimal_2B.png` | Kapasitas optimal |
+| 7-8 | `07_kapasitas_optimal_2A.png`, `08_kapasitas_optimal_2B.png` | Kapasitas optimal |
 | 9 | `09_perbandingan_kapasitas.png` | Kapasitas 2A vs 2B |
 | 10 | `10_perbandingan_biaya_tahap2.png` | Biaya 2A vs 2B |
 | 11 | `11_jumlah_mode_charging.png` | Jumlah mode charging |
@@ -90,6 +104,6 @@ Semua file ada di `results/grafik_UAS_Kelompok3/`.
 
 | Peran | Nama | NIM |
 |---|---|---|
-| Anggota 1 — Assignment Problem | Nadia Nafista | 23031554095 |
-| Anggota 2 — ILP Kondisi Normal | Dayinta Agustina | 23031554042 |
-| Anggota 3 — ILP Kondisi Gangguan & Integrasi | Alisha Deana | 23031554244 |
+| Anggota 1: Assignment Problem | Nadia Nafista | 23031554095 |
+| Anggota 2: ILP Kondisi Normal | Dayinta Agustina Zanuel | 23031554042 |
+| Anggota 3: ILP Kondisi Gangguan & Integrasi | Alisha Deana Tabina | 23031554244 |
