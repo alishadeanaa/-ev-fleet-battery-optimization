@@ -23,14 +23,15 @@ Dosen: Dr. Belgis Ainatul Iza, S.Si., M.Mat.
 │   └── Soal_UAS_Optimasi_2026.pdf        # soal UAS
 ├── notebooks/
 │   ├── UAS_Teknik_Optimasi_Kelompok_3_Final.ipynb   # notebook final, semua tahap
-│   ├── UAS_Optimasi_Kelompok_3_Gabungan.ipynb       # gabungan + penanggung jawab tiap bagian
+│   ├── UAS_Optimasi_Kelompok_3_Gabungan.ipynb       # gabungan notebook Anggota 1-3, hasil Excel + ZIP
 │   └── anggota/
 │       ├── UAS_Optimasi_Kelompok_3_Anggota_1_Assignment.ipynb   # Tahap 1A, Hungarian, 1B, Grafik 1-5
 │       ├── UAS_Optimasi_Kelompok_3_Anggota_2_ILP_Normal.ipynb   # Data_1, Tahap 2A, Grafik 6-7
 │       └── UAS_Optimasi_Kelompok_3_Anggota_3_ILP_Gangguan.ipynb # Tahap 2B, Grafik 8-12, integrasi
 └── results/
     ├── Hasil_Optimasi_Kelompok_3.xlsx           # hasil akhir dari notebook final
-    ├── Hasil_Optimasi_Kelompok_3_Gabungan.xlsx  # hasil integrasi notebook Anggota 3
+    ├── Hasil_Optimasi_Kelompok_3_Gabungan.xlsx  # hasil integrasi (Anggota 3 / notebook Gabungan)
+    ├── UAS_Optimasi_Kelompok_3_Hasil_Gabungan.zip  # Excel gabungan + Excel anggota + grafik
     ├── anggota/Hasil_Anggota_{1,2,3}.xlsx
     └── grafik_UAS_Kelompok3/                    # 12 grafik PNG, 300 DPI
 ```
@@ -46,6 +47,8 @@ Notebook anggota dijalankan berurutan dari folder `notebooks/anggota/`:
 3. `UAS_Optimasi_Kelompok_3_Anggota_3_ILP_Gangguan.ipynb`
 
 Urutannya penting karena Anggota 3 membaca `Hasil_Anggota_2.xlsx` sebagai pembanding Tahap 2A, lalu menggabungkan ketiga file hasil anggota ke `Hasil_Optimasi_Kelompok_3_Gabungan.xlsx`. Path di notebook ditulis relatif terhadap folder proyek (`../../data`, `../../results`), jadi struktur folder di atas jangan diubah.
+
+Sebagai alternatif, `notebooks/UAS_Optimasi_Kelompok_3_Gabungan.ipynb` menjalankan ketiga bagian itu sekaligus dalam satu notebook dan di akhir menyimpan `results/UAS_Optimasi_Kelompok_3_Hasil_Gabungan.zip`.
 
 Semua biaya di notebook anggota ditulis dalam Rupiah (angka di dataset dalam ribu rupiah, lalu dikali 1000).
 
